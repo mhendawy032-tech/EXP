@@ -339,7 +339,7 @@ function npg(){const c=sm(SMK()),te=c.te;SK=[];MK=[];
   const tot=L.reduce((z,r)=>z+r.a,0);
   $("v").innerHTML=snav()+`<div class="cr" style="margin:6px 10px;border-radius:12px"><i class="ic">${ICO[mm]||"•"}</i><b style="flex:1">${esc(mm)} / ${esc(ss)}</b><b class="exp">${fmt(tot)}</b></div>`+(dayList(days,dsum)||'<p class="mu" style="text-align:center;margin-top:30px">لا توجد حركات في هذه الفترة</p>');return}
   $("v").innerHTML=snav()+ncl(false)}
-let SVX={};function svtg(w){SVX[w]=!SVX[w];render()}
+let SVX={};function svtg(w){const y=scrY();SVX[w]=!SVX[w];render();scrT(0,y)}
 function sxp(){const u=SMK(),g={};data.forEach(r=>{if(!per(r.d).startsWith(u))return;let w,s;if(r.k==="e"){w=r.w||"Wallet";if(w==="Wallet")return;s=-1}else if(r.k==="i"){w=r.w||"Wallet";if(w==="Wallet")return;s=1}else if(r.w==="Wallet"&&r.w2!=="Wallet"){w=r.w2;s=1}else if(r.w!=="Wallet"&&r.w2==="Wallet"){w=r.w;s=-1}else return;(g[w]=g[w]||[]).push([r,s])});
  const ws=WAL.filter(w=>g[w]);if(!ws.length)return '<p class="mu" style="text-align:center;margin-top:30px">'+(YR?"لا توجد حركات ادخار في هذه السنة":"لا توجد حركات ادخار في هذا الشهر")+'</p>';
  let tot=0;const body=ws.map(w=>{const L=g[w].sort((x,y)=>y[0].d.localeCompare(x[0].d)||y[0].id-x[0].id),net=L.reduce((z,[r,s])=>z+s*r.a,0),o=SVX[w],wi=WAL.indexOf(w);tot+=net;
